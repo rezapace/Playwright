@@ -1,6 +1,10 @@
-# Playwright Cermati — template otomasi + bukti uji (PDF, XLSX, video)
+# Playwright Boilerplate
 
-Template E2E Playwright untuk Cermati: input dari workbook Excel, pola `spec → detail → keyword (POM)`, output PDF, XLSX, screenshot, dan video H.264.
+Boilerplate pengujian end-to-end berbasis Playwright untuk situs Cermati. Data uji dibaca dari workbook Excel, kode dipisah berlapis (spec → detail → keyword), dan setiap run menghasilkan bukti siap serah: PDF, XLSX, screenshot, dan video H.264.
+
+- **Data dari Excel** — `config/settings.xlsx` mengatur jumlah worker, mode headed, dan TC mana yang aktif; `data_files/test-input.xlsx` menyimpan URL, menu, target, kategori, syariah, dan query per TC.
+- **Kode berlapis** — `spec` satu file per test case, `detail` mengurutkan tahap layar, `keyword` menyimpan locator (POM). Locator tidak pernah ditulis di spec.
+- **Bukti otomatis** — tiap langkah dicatat `expected` vs `actual` beserta screenshot, lalu reporter menulis PDF (langkah + grid screenshot), XLSX (Run, Test Results, Steps, Evidence), dan video H.264 ke `Report/`.
 
 ## Quick start
 
@@ -40,7 +44,7 @@ Playwright-template/
 │   └── test_suite_colection/ metadata collection (TSC_Regresi = TS_Reksadana + TS_Search)
 ├── fixtures/test.ts          fixture detail per page (reksadana, moneyMarket, syariahFilter, comparison, search)
 ├── utils/                    artifacts.ts (reporter PDF/XLSX/video), steps.ts, evidence.ts, Helpers/, dll.
-├── docs/evidence/            contoh output satu run: PDF, XLSX, MP4, PNG
+├── docs/evidence/            sample output satu run: PDF, XLSX, MP4, PNG
 ├── playwright.config.ts      testDir ./src/test_case_scenario, video 'on', reporter list + artifacts
 ├── Report/                   output run (gitignored, dibuat ulang tiap run)
 └── test-results/             output sementara Playwright (gitignored)
@@ -64,9 +68,52 @@ graph TD
     K --> L[Report/tanggal/cycle-jam/STATUS_TC/<br/>PDF + XLSX + MP4]
 ```
 
-## Contoh output yang ikut di-commit (`docs/evidence/`)
+## Test case dan langkahnya
 
-Satu run nyata (2026-12-01, ketiga TC `PASS`) — `Report/` gitignored, jadi contohnya disalin ke sini:
+| ID | Spec | Suite | Langkah |
+| --- | --- | --- | --- |
+| RD01 | `Reksadana_P_001_Open_Landing.spec.ts` | `TS_Reksadana` | 4 |
+| RD02 | `Reksadana_P_002_Compare_Money_Market_Products.spec.ts` | `TS_Reksadana` | 7 |
+| SR01 | `Search_P_001_Verify_Category_Counts.spec.ts` | `TS_Search` | 3 |
+
+### RD01 — `Reksadana_P_001_Open_Landing`
+
+Beranda → katalog Produk → landing Reksa Dana.
+
+| # | Langkah | Detail | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Open home page | `ReksadanaDetail.openLanding` | Home page and navigation are ready. |
+| 2 | Open Products catalog | `ReksadanaDetail.openLanding` | The catalog displays the requested investment context. |
+| 3 | Open Reksa Dana | `ReksadanaDetail.openLanding` | Reksa Dana landing page is ready. |
+| 4 | Verify Reksa Dana screen | `ReksadanaDetail.verifyLanding` | Landing content and Pasar Uang category are visible. |
+
+### RD02 — `Reksadana_P_002_Compare_Money_Market_Products`
+
+Landing → Pasar Uang → filter Syariah → pilih dua produk → perbandingan.
+
+| # | Langkah | Detail | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Open home page | `ReksadanaDetail.openLanding` | Home page and navigation are ready. |
+| 2 | Open Products catalog | `ReksadanaDetail.openLanding` | The catalog displays the requested investment context. |
+| 3 | Open Reksa Dana | `ReksadanaDetail.openLanding` | Reksa Dana landing page is ready. |
+| 4 | Open Pasar Uang category | `MoneyMarketDetail.openCategory` | Pasar Uang page and product cards are ready. |
+| 5 | Apply Syariah filter | `SyariahFilterDetail.apply` (hanya jika `Syariah=TRUE`) | Filter is selected and product results are available. |
+| 6 | Select two different products | `MoneyMarketDetail.selectTwoProducts` | First two products are selected. |
+| 7 | Compare selected products | `ComparisonDetail.compareSelectedProducts` | Comparison page displays both products. |
+
+### SR01 — `Search_P_001_Verify_Category_Counts`
+
+Beranda → form pencarian → hasil; jumlah per kategori harus sama dengan total.
+
+| # | Langkah | Detail | Expected Result |
+| --- | --- | --- | --- |
+| 1 | Open home page | `SearchDetail.searchFromHome` | Home page and navigation are ready. |
+| 2 | Search and open results | `SearchDetail.searchFromHome` | The search form accepts the query and results are ready. |
+| 3 | Check search result counts | `SearchDetail.verifyCounts` | Search term and categories match; category counts sum to a positive total. |
+
+## SAMPLE OUTPUT
+
+Satu run nyata (2026-12-01, ketiga TC `PASS`). `Report/` gitignored, jadi contohnya disalin ke `docs/evidence/`:
 
 | ID | Video | PDF | XLSX |
 | --- | --- | --- | --- |
@@ -74,8 +121,34 @@ Satu run nyata (2026-12-01, ketiga TC `PASS`) — `Report/` gitignored, jadi con
 | RD02 | [`.mp4`](docs/evidence/RD02/Reksadana_P_002_Compare_Money_Market_Products.mp4) | [`.pdf`](docs/evidence/RD02/Reksadana_P_002_Compare_Money_Market_Products.pdf) | [`.xlsx`](docs/evidence/RD02/Reksadana_P_002_Compare_Money_Market_Products.xlsx) |
 | SR01 | [`.mp4`](docs/evidence/SR01/Search_P_001_Verify_Category_Counts.mp4) | [`.pdf`](docs/evidence/SR01/Search_P_001_Verify_Category_Counts.pdf) | [`.xlsx`](docs/evidence/SR01/Search_P_001_Verify_Category_Counts.xlsx) |
 
-| Landing Reksa Dana (RD01) | Halaman perbandingan (RD02) | Hasil pencarian (SR01) |
+Halaman sampul PDF (status run, durasi, workers, mode headed):
+
+<img width="420" src="docs/evidence/pratinjau-pdf-halaman-1.png" alt="Halaman sampul PDF laporan run">
+
+### RD01 — `Reksadana_P_001_Open_Landing`
+
+| Step 1 — beranda | Step 2 — katalog Produk | Step 3 — landing Reksa Dana |
 | --- | --- | --- |
-| <img width="270" src="docs/evidence/RD01/03-landing-reksa-dana.png" alt="Landing Reksa Dana"> | <img width="270" src="docs/evidence/RD02/08-halaman-perbandingan.png" alt="Halaman perbandingan"> | <img width="270" src="docs/evidence/SR01/03-hasil-pencarian.png" alt="Hasil pencarian"> |
+| <img width="270" src="docs/evidence/RD01/01-beranda.png" alt="RD01 step 1 beranda"> | <img width="270" src="docs/evidence/RD01/02-katalog-produk.png" alt="RD01 step 2 katalog produk"> | <img width="270" src="docs/evidence/RD01/03-landing-reksa-dana.png" alt="RD01 step 3 landing Reksa Dana"> |
+
+### RD02 — `Reksadana_P_002_Compare_Money_Market_Products`
+
+| Step 1 — beranda | Step 2 — katalog Produk | Step 3 — landing Reksa Dana |
+| --- | --- | --- |
+| <img width="260" src="docs/evidence/RD02/01-beranda.png" alt="RD02 step 1 beranda"> | <img width="260" src="docs/evidence/RD02/02-katalog-produk.png" alt="RD02 step 2 katalog produk"> | <img width="260" src="docs/evidence/RD02/03-landing-reksa-dana.png" alt="RD02 step 3 landing Reksa Dana"> |
+
+| Step 4 — kategori Pasar Uang | Step 5 — filter Syariah dipilih | Step 6 — hasil filter Syariah |
+| --- | --- | --- |
+| <img width="260" src="docs/evidence/RD02/04-kategori-pasar-uang.png" alt="RD02 step 4 kategori Pasar Uang"> | <img width="260" src="docs/evidence/RD02/05-filter-syariah-dipilih.png" alt="RD02 step 5 filter Syariah dipilih"> | <img width="260" src="docs/evidence/RD02/06-hasil-filter-syariah.png" alt="RD02 step 6 hasil filter Syariah"> |
+
+| Step 6 — dua produk dipilih | Step 7 — halaman perbandingan | |
+| --- | --- | --- |
+| <img width="260" src="docs/evidence/RD02/07-dua-produk-dipilih.png" alt="RD02 dua produk dipilih"> | <img width="260" src="docs/evidence/RD02/08-halaman-perbandingan.png" alt="RD02 halaman perbandingan"> | |
+
+### SR01 — `Search_P_001_Verify_Category_Counts`
+
+| Step 1 — beranda | Step 2 — form pencarian | Step 2 — hasil pencarian |
+| --- | --- | --- |
+| <img width="270" src="docs/evidence/SR01/01-beranda.png" alt="SR01 step 1 beranda"> | <img width="270" src="docs/evidence/SR01/02-form-pencarian.png" alt="SR01 step 2 form pencarian"> | <img width="270" src="docs/evidence/SR01/03-hasil-pencarian.png" alt="SR01 step 2 hasil pencarian"> |
 
 Isi PDF: rangkuman run, langkah `expected`/`actual` per TC, input workbook, lalu grid screenshot. Isi XLSX: sheet **Run**, **Test Results**, **Steps**, **Evidence**. Screenshot lengkap per tahap ada di `docs/evidence/<ID>/`.
