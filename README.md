@@ -5,6 +5,7 @@ Template otomasi end-to-end untuk situs Cermati dengan pola berlapis: **workbook
 - Input diatur tanpa menyentuh kode: `config/settings.xlsx` (worker, headed, TC mana yang jalan) dan `data_files/test-input.xlsx` (URL, menu, target, kategori, query).
 - Bukti dibuat per TC: ringkasan run, langkah `expected` vs `actual`, screenshot tiap langkah dan tiap tahap layar, serta video rekaman browser.
 - Test case yang tersedia: `RD01`, `RD02`, `SR01` — lihat [Test case dan langkahnya](#test-case-dan-langkahnya).
+- Hasil run nyata (PDF, XLSX, video, screenshot) ikut di-commit di [`docs/evidence/`](docs/evidence) supaya bisa dilihat langsung dari GitHub.
 
 ## Prasyarat dan quick start
 
@@ -87,11 +88,12 @@ Playwright-template/
 ├── tests/                        self-check unit, config terpisah (testMatch web-helper.spec.ts)
 │   ├── playwright.config.ts      testDir '.', reporter list
 │   └── web-helper.spec.ts        bukti `captureReady` menjaga urutan readiness/capture
+├── docs/evidence/                CONTOH output satu run (di-commit): PDF, XLSX, MP4, PNG
 ├── Report/                       OUTPUT run (gitignored, dibuat ulang tiap run)
 └── test-results/                 output sementara Playwright per proses (gitignored)
 ```
 
-Yang di-commit sebagai sumber: semua `.ts`/`.cjs` di atas plus kedua workbook di `config/` dan `data_files/`. `Report/`, `test-results/`, dan `node_modules/` tidak ikut.
+Yang di-commit sebagai sumber: semua `.ts`/`.cjs` di atas plus kedua workbook di `config/` dan `data_files/`, serta contoh bukti di `docs/evidence/`. `Report/`, `test-results/`, dan `node_modules/` tidak ikut.
 
 ### Alur satu run (dari Excel sampai PDF)
 
@@ -248,7 +250,53 @@ Report/2026-12-01/2-14-04-23/
     └── attempt-1-11-video.webm
 ```
 
-Pola nama: `Report/<YYYY-MM-DD>/<cycle>-<HH-MM-SS>/<PASS|FAIL>_<nama TC>/<STATUS>_<YYYYMMDD>_<HHMMSS>_<nama TC>.<pdf|xlsx>` plus `<...>_Compress.mp4`. Timestamp = waktu mulai run lokal; `cycle` direservasi atomik (`Report/<tanggal>/.cycle-<n>`), jadi dua proses paralel tidak saling menimpa. Nama yang bentrok setelah sanitasi mendapat suffix angka (`_2`).
+Pola nama: `Report/<YYYY-MM-DD>/<cycle>-<HH-MM-SS>/<PASS|FAIL>_<nama TC>/<STATUS>_<YYYYMMDD>_<HHMMSS>_<nama TC>.<pdf|xlsx>` plus `<...>_Compress.mp4`.
+
+### Contoh output yang ikut di-commit (`docs/evidence/`)
+
+`Report/` di-`.gitignore`, jadi agar hasil run bisa langsung dibuka dari GitHub, **satu run nyata** disalin ke `docs/evidence/`: run `2026-12-01`, cycle `2-14-04-23`, ketiga TC `PASS`.
+
+| ID | Video H.264 | PDF | XLSX | Durasi video | PDF |
+| --- | --- | --- | --- | --- | --- |
+| RD01 | [`.mp4`](docs/evidence/RD01/Reksadana_P_001_Open_Landing.mp4) | [`.pdf`](docs/evidence/RD01/Reksadana_P_001_Open_Landing.pdf) | [`.xlsx`](docs/evidence/RD01/Reksadana_P_001_Open_Landing.xlsx) | 5,7 s | 4 halaman |
+| RD02 | [`.mp4`](docs/evidence/RD02/Reksadana_P_002_Compare_Money_Market_Products.mp4) | [`.pdf`](docs/evidence/RD02/Reksadana_P_002_Compare_Money_Market_Products.pdf) | [`.xlsx`](docs/evidence/RD02/Reksadana_P_002_Compare_Money_Market_Products.xlsx) | 8,4 s | 6 halaman |
+| SR01 | [`.mp4`](docs/evidence/SR01/Search_P_001_Verify_Category_Counts.mp4) | [`.pdf`](docs/evidence/SR01/Search_P_001_Verify_Category_Counts.pdf) | [`.xlsx`](docs/evidence/SR01/Search_P_001_Verify_Category_Counts.xlsx) | 3,1 s | 3 halaman |
+
+> GitHub tidak memutar `.mp4`/`.pdf` langsung di README — klik tautannya untuk mengunduh atau memutar (GitHub tetap menyediakan tombol *Download*). Untuk pemutar inline, seret file video ke komentar issue/PR: GitHub menyimpannya sebagai `user-attachments` dan markdown hasilnya bisa ditanam di sini.
+
+Halaman sampul PDF (status run, durasi, workers, mode headed):
+
+<img width="420" src="docs/evidence/pratinjau-pdf-halaman-1.png" alt="Halaman sampul PDF laporan run SR01">
+
+Screenshot tahap layar yang direkam `ctx.capture`:
+
+**RD01 — Beranda → katalog Produk → landing Reksa Dana**
+
+| 1. Beranda | 2. Katalog Produk | 3. Landing Reksa Dana |
+| --- | --- | --- |
+| <img width="270" src="docs/evidence/RD01/01-beranda.png" alt="RD01 langkah 1 - beranda"> | <img width="270" src="docs/evidence/RD01/02-katalog-produk.png" alt="RD01 langkah 2 - katalog produk"> | <img width="270" src="docs/evidence/RD01/03-landing-reksa-dana.png" alt="RD01 langkah 3 - landing Reksa Dana"> |
+
+**RD02 — Pasar Uang, filter Syariah, pilih dua produk, perbandingan**
+
+| 1. Beranda | 2. Katalog Produk | 3. Landing Reksa Dana |
+| --- | --- | --- |
+| <img width="270" src="docs/evidence/RD02/01-beranda.png" alt="RD02 langkah 1 - beranda"> | <img width="270" src="docs/evidence/RD02/02-katalog-produk.png" alt="RD02 langkah 2 - katalog produk"> | <img width="270" src="docs/evidence/RD02/03-landing-reksa-dana.png" alt="RD02 langkah 3 - landing Reksa Dana"> |
+
+| 4. Kategori Pasar Uang | 5. Filter Syariah dipilih | 6. Hasil filter Syariah |
+| --- | --- | --- |
+| <img width="270" src="docs/evidence/RD02/04-kategori-pasar-uang.png" alt="RD02 langkah 4 - kategori Pasar Uang"> | <img width="270" src="docs/evidence/RD02/05-filter-syariah-dipilih.png" alt="RD02 langkah 5 - filter Syariah dipilih"> | <img width="270" src="docs/evidence/RD02/06-hasil-filter-syariah.png" alt="RD02 langkah 6 - hasil filter Syariah"> |
+
+| 7. Dua produk dipilih | 8. Halaman perbandingan | |
+| --- | --- | --- |
+| <img width="270" src="docs/evidence/RD02/07-dua-produk-dipilih.png" alt="RD02 langkah 7 - dua produk dipilih"> | <img width="270" src="docs/evidence/RD02/08-halaman-perbandingan.png" alt="RD02 langkah 8 - halaman perbandingan"> | |
+
+**SR01 — Beranda → form pencarian → hasil**
+
+| 1. Beranda | 2. Form pencarian | 3. Hasil pencarian |
+| --- | --- | --- |
+| <img width="270" src="docs/evidence/SR01/01-beranda.png" alt="SR01 langkah 1 - beranda"> | <img width="270" src="docs/evidence/SR01/02-form-pencarian.png" alt="SR01 langkah 2 - form pencarian"> | <img width="270" src="docs/evidence/SR01/03-hasil-pencarian.png" alt="SR01 langkah 3 - hasil pencarian"> |
+
+Folder `docs/evidence/` hanya berisi **contoh** (±5 MB) supaya reviewer bisa melihat bentuk bukti tanpa menjalankan test; run baru tetap menulis ke `Report/` sesuai aturan di bawah. Jangan menambah seluruh isi `Report/` ke repo — pilih satu run representatif lalu ganti isi folder ini. Timestamp = waktu mulai run lokal; `cycle` direservasi atomik (`Report/<tanggal>/.cycle-<n>`), jadi dua proses paralel tidak saling menimpa. Nama yang bentrok setelah sanitasi mendapat suffix angka (`_2`).
 
 ### Video (`.mp4`)
 
@@ -318,7 +366,7 @@ open "Report/2026-12-01/2-14-04-23/PASS_Search_P_001_Verify_Category_Counts/"*.x
 - Reporter tidak menghapus `test-results/`; setiap proses memakai subdirektori unik `test-results/<pid>-<uuid>/`. Jangan membersihkan output saat proses lain berjalan.
 - Reporter pusat mengumpulkan attachment setelah worker selesai; worker tidak menulis PDF/XLSX bersama.
 - Laporan tidak melakukan redaksi otomatis: URL, query, pesan error, video, dan screenshot dapat memuat data sensitif. Tinjau seluruh folder sebelum dibagikan.
-- Butuh bukti untuk orang lain? karena `Report/` di `.gitignore`, arsipkan folder TC keluar repo atau lampirkan ke tiket.
+- Butuh bukti untuk orang lain? Karena `Report/` di `.gitignore`, arsipkan folder TC keluar repo, lampirkan ke tiket, atau jadikan contoh di `docs/evidence/` (ganti isi folder itu dengan run terbaru yang representatif).
 - `npm test -- --list` tidak membuat `Report/` (reporter keluar lebih awal saat `--list`).
 
 ## Test suite dan collection (metadata, bukan runner)
