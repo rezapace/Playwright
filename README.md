@@ -70,46 +70,28 @@ graph TD
 
 ## Test case dan langkahnya
 
-| ID | Spec | Suite | Langkah |
-| --- | --- | --- | --- |
-| RD01 | `Reksadana_P_001_Open_Landing.spec.ts` | `TS_Reksadana` | 4 |
-| RD02 | `Reksadana_P_002_Compare_Money_Market_Products.spec.ts` | `TS_Reksadana` | 7 |
-| SR01 | `Search_P_001_Verify_Category_Counts.spec.ts` | `TS_Search` | 3 |
+**Reksadana_P_001_Open_Landing** (`TS_Reksadana`)
 
-### RD01 — `Reksadana_P_001_Open_Landing`
+- step1 Open home page
+- step2 Open Products catalog
+- step3 Open Reksa Dana
+- step4 Verify Reksa Dana screen
 
-Beranda → katalog Produk → landing Reksa Dana.
+**Reksadana_P_002_Compare_Money_Market_Products** (`TS_Reksadana`)
 
-| # | Langkah | Detail | Expected Result |
-| --- | --- | --- | --- |
-| 1 | Open home page | `ReksadanaDetail.openLanding` | Home page and navigation are ready. |
-| 2 | Open Products catalog | `ReksadanaDetail.openLanding` | The catalog displays the requested investment context. |
-| 3 | Open Reksa Dana | `ReksadanaDetail.openLanding` | Reksa Dana landing page is ready. |
-| 4 | Verify Reksa Dana screen | `ReksadanaDetail.verifyLanding` | Landing content and Pasar Uang category are visible. |
+- step1 Open home page
+- step2 Open Products catalog
+- step3 Open Reksa Dana
+- step4 Open Pasar Uang category
+- step5 Apply Syariah filter
+- step6 Select two different products
+- step7 Compare selected products
 
-### RD02 — `Reksadana_P_002_Compare_Money_Market_Products`
+**Search_P_001_Verify_Category_Counts** (`TS_Search`)
 
-Landing → Pasar Uang → filter Syariah → pilih dua produk → perbandingan.
-
-| # | Langkah | Detail | Expected Result |
-| --- | --- | --- | --- |
-| 1 | Open home page | `ReksadanaDetail.openLanding` | Home page and navigation are ready. |
-| 2 | Open Products catalog | `ReksadanaDetail.openLanding` | The catalog displays the requested investment context. |
-| 3 | Open Reksa Dana | `ReksadanaDetail.openLanding` | Reksa Dana landing page is ready. |
-| 4 | Open Pasar Uang category | `MoneyMarketDetail.openCategory` | Pasar Uang page and product cards are ready. |
-| 5 | Apply Syariah filter | `SyariahFilterDetail.apply` (hanya jika `Syariah=TRUE`) | Filter is selected and product results are available. |
-| 6 | Select two different products | `MoneyMarketDetail.selectTwoProducts` | First two products are selected. |
-| 7 | Compare selected products | `ComparisonDetail.compareSelectedProducts` | Comparison page displays both products. |
-
-### SR01 — `Search_P_001_Verify_Category_Counts`
-
-Beranda → form pencarian → hasil; jumlah per kategori harus sama dengan total.
-
-| # | Langkah | Detail | Expected Result |
-| --- | --- | --- | --- |
-| 1 | Open home page | `SearchDetail.searchFromHome` | Home page and navigation are ready. |
-| 2 | Search and open results | `SearchDetail.searchFromHome` | The search form accepts the query and results are ready. |
-| 3 | Check search result counts | `SearchDetail.verifyCounts` | Search term and categories match; category counts sum to a positive total. |
+- step1 Open home page
+- step2 Search and open results
+- step3 Check search result counts
 
 ## SAMPLE OUTPUT
 
