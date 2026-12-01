@@ -1,0 +1,13 @@
+# Dependency & tooling output
+node_modules/
+test-results/
+
+# Hasil run: PDF, XLSX, screenshot, video (dibuat ulang tiap run)
+Report/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
