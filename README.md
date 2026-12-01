@@ -262,8 +262,6 @@ Pola nama: `Report/<YYYY-MM-DD>/<cycle>-<HH-MM-SS>/<PASS|FAIL>_<nama TC>/<STATUS
 | RD02 | [`.mp4`](docs/evidence/RD02/Reksadana_P_002_Compare_Money_Market_Products.mp4) | [`.pdf`](docs/evidence/RD02/Reksadana_P_002_Compare_Money_Market_Products.pdf) | [`.xlsx`](docs/evidence/RD02/Reksadana_P_002_Compare_Money_Market_Products.xlsx) | 8,4 s | 6 halaman |
 | SR01 | [`.mp4`](docs/evidence/SR01/Search_P_001_Verify_Category_Counts.mp4) | [`.pdf`](docs/evidence/SR01/Search_P_001_Verify_Category_Counts.pdf) | [`.xlsx`](docs/evidence/SR01/Search_P_001_Verify_Category_Counts.xlsx) | 3,1 s | 3 halaman |
 
-> GitHub tidak memutar `.mp4`/`.pdf` langsung di README — klik tautannya untuk mengunduh atau memutar (GitHub tetap menyediakan tombol *Download*). Untuk pemutar inline, seret file video ke komentar issue/PR: GitHub menyimpannya sebagai `user-attachments` dan markdown hasilnya bisa ditanam di sini.
-
 Halaman sampul PDF (status run, durasi, workers, mode headed):
 
 <img width="420" src="docs/evidence/pratinjau-pdf-halaman-1.png" alt="Halaman sampul PDF laporan run SR01">
